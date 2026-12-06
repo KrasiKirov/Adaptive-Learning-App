@@ -31,7 +31,6 @@ app.post('/login', async (req, res) => {
     const { username, password } = req.body;
 
     console.log("Username received:", username);
-    console.log(password)
 
     if (!username || !password) {
         return res.status(400).send('Username and password are required');
@@ -44,7 +43,6 @@ app.post('/login', async (req, res) => {
         }
 
         const user = result.recordset[0];
-        console.log(user.Password)
         const validPassword = (password == user.Password);
 
         if (!validPassword) {
