@@ -27,7 +27,7 @@ function SignupForm() {
                 setMessage('Signup successful');
                 navigate('/login'); // Redirect to login page after successful signup
             } else {
-                setMessage('Signup failed');
+                setMessage((await response.text()) || 'Signup failed');
             }
         } catch (error) {
             console.error('Error:', error);
@@ -66,6 +66,8 @@ function SignupForm() {
                         <input
                             id="password"
                             type="password"
+                            minLength={8}
+                            maxLength={72}
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             required

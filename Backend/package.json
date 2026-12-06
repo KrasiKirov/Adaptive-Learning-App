@@ -4,7 +4,7 @@
   "description": "",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test test/*.test.js",
     "start": "node server.js"
   },
   "keywords": [],
@@ -15,9 +15,14 @@
     "body-parser": "^1.20.2",
     "cors": "^2.8.5",
     "express": "^4.18.2",
+    "express-rate-limit": "^8.7.5",
+    "jsonwebtoken": "^9.0.3",
     "mssql": "^12.8.4"
   },
   "optionalDependencies": {
     "msnodesqlv8": "^4.1.1"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
   }
 }
