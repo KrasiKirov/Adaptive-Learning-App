@@ -30,3 +30,13 @@ We envision QuestionForger being used in classrooms where instructors and studen
 - CSS
 - Git
 - GitHub
+
+## Running Locally
+- Frontend: `npm install`, then `npm start` (http://localhost:5173)
+- Backend: `cd Backend`, `npm install`, then `npm start` (port 3000). `npm test` runs the API tests without a database.
+
+Backend settings (environment variables):
+- `JWT_SECRET`: secret used to sign login tokens. If unset, a random one is generated at startup, so everyone is logged out whenever the server restarts.
+- `CORS_ORIGINS`: comma-separated websites allowed to call the API. Defaults to `http://localhost:5173`.
+
+Passwords are stored as bcrypt hashes, so the `Users.Password` column must hold at least 60 characters (for example `NVARCHAR(100)`). Accounts created before hashing still work: their password is hashed automatically the next time they log in.

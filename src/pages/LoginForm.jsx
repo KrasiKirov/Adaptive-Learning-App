@@ -24,11 +24,12 @@ function LoginForm() {
             });
 
             if (response.ok) {
-                setUser({ name: response.name, username: response.username, elo: response.elo });
+                const { token, name, username: loggedInAs, elo } = await response.json();
+                setUser({ token, name, username: loggedInAs, elo });
                 // Redirect to /home on successful login
                 navigate('/home');
             } else {
-                setMessage('Login failed');
+                setMessage(response.status === 429 ? await response.text() : 'Login failed');
             }
         } catch (error) {
             console.error('Error:', error);

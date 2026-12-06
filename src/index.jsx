@@ -1,4 +1,4 @@
-import { UserProvider } from './UserContext';
+import { UserProvider, RequireAuth } from './UserContext';
 import { QuizProvider } from './QuizContext';
 // App.js
 
@@ -55,7 +55,8 @@ export default function App() {
         <Route path="/signup" element={<SignupForm />}/>
 
 
-        {/* Nested Routes under Home */}
+        {/* Everything under /home needs a login */}
+        <Route element={<RequireAuth />}>
 
             <Route path="/home" element={<Home />}/>
 
@@ -89,6 +90,7 @@ export default function App() {
               
              <Route path="home/Question2" element={<Question2 />} />
              <Route path="home/no-questions" element={<NoQuestions />} /> {/* Add the new route */}
+        </Route>
 
             {/* Fallback for any other path */}
             <Route path="*" element={<NoPage />} />

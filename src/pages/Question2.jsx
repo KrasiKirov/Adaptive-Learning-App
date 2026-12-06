@@ -3,10 +3,12 @@ import '../Question2.css';
 import { updateRatings } from './elo';
 import { useQuizSettings } from '../QuizContext';
 import { useUser } from '../UserContext';
+import { useNavigate } from 'react-router-dom';
 
 const Question2 = () => {
   const { quizSettings, setQuizSettings } = useQuizSettings();
-  const { user } = useUser();
+  const { user, setUser } = useUser();
+  const navigate = useNavigate();
 
   const [randomQuestion, setRandomQuestion] = useState({
     question: '',
@@ -57,7 +59,15 @@ const Question2 = () => {
   const fetchData = async () => {
     const { lowerBound, higherBound } = setInitialBounds(quizSettings.difficulty, elo);
     try {
-      const response = await fetch('http://localhost:3000/question2');
+      const response = await fetch('http://localhost:3000/question2', {
+        headers: { Authorization: `Bearer ${user?.token}` },
+      });
+      if (response.status === 401) {
+        // Token missing or expired: log in again.
+        setUser(null);
+        navigate('/login');
+        return;
+      }
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
